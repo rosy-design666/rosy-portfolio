@@ -14,6 +14,14 @@
         letter-spacing: -.075em;
       }
       .portfolio-opening-placeholder span span { color: #bfa7ea; }
+      .featured-demo { box-sizing: border-box; max-width: 1444px; margin: 42px auto 58px; padding: 0 24px; color: #f4efff; }
+      .featured-demo-inner { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.55fr); align-items: center; gap: clamp(24px, 4vw, 62px); padding: clamp(22px, 3vw, 50px); border: 1px solid #49395e; border-radius: 24px; background: radial-gradient(circle at 82% 14%, #2d1a45, #15101e 58%, #100d17); box-shadow: 0 24px 85px #0005; }
+      .featured-demo-kicker { color: #15b8a6; font: 700 13px/1.4 system-ui, sans-serif; letter-spacing: .15em; }
+      .featured-demo h3 { margin: 20px 0; font: 700 clamp(28px, 3vw, 48px)/1.24 system-ui, sans-serif; letter-spacing: -.04em; }
+      .featured-demo p { max-width: 28em; color: #c9c2d5; font: 400 16px/1.8 system-ui, sans-serif; }
+      .featured-demo a { display: inline-block; margin-top: 16px; color: #e4d2ff; font: 600 15px/1.4 system-ui, sans-serif; text-underline-offset: 5px; }
+      .featured-demo video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: 14px; background: #0c0a14; border: 1px solid #433551; }
+      @media (max-width: 760px) { .featured-demo-inner { grid-template-columns: 1fr; } .featured-demo { padding: 0 16px; } }
     </style>
     <title>Rosy 孙宁｜高级 UI/UX 设计师</title>
     <script type="module" crossorigin src="./assets/index-h3OZ4y_B.js"></script>
@@ -21,5 +29,23 @@
   </head>
   <body>
     <div id="root"><div class="portfolio-opening-placeholder"><span>Rosy<span>.Design</span></span></div></div>
+    <script>
+      (() => {
+        function addFeaturedDemo() {
+          const gallery = document.getElementById('interaction-gallery');
+          if (!gallery || document.getElementById('featured-demo')) return false;
+          const section = document.createElement('section');
+          section.id = 'featured-demo';
+          section.className = 'featured-demo';
+          section.setAttribute('aria-label', '从设计判断到可运行交互的演示视频');
+          section.innerHTML = `<div class="featured-demo-inner"><div><span class="featured-demo-kicker">FEATURED DEMO · 27 SEC</span><h3>从设计判断<br>到可运行交互</h3><p>用一场面谈预约，展示如何识别时间冲突、推荐可用时段，并清晰反馈任务完成。视频中的操作来自作品集可交互示例。</p><a href="#ai-app-scheduling">查看完整案例 →</a></div><video controls playsinline preload="metadata" poster="./media/featured-demo-poster.jpg" aria-label="面谈预约冲突处理交互演示"><source src="./media/featured-demo.mp4" type="video/mp4">你的浏览器不支持视频播放。</video></div>`;
+          gallery.prepend(section);
+          return true;
+        }
+        addFeaturedDemo();
+        const observer = new MutationObserver(addFeaturedDemo);
+        observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+      })();
+    </script>
   </body>
 </html>
