@@ -7,13 +7,35 @@
     <meta name="description" content="Rosy 孙宁，高级 UI/UX 设计师。9 年设计经验，专注于 B 端产品、AI 体验与设计系统。" />
     <style>
       body { margin: 0; background: #080808; }
-      .portfolio-opening-placeholder {
-        display: grid; place-items: center; min-height: 100svh; color: #f4efff;
+      #portfolio-opening {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100svh;
+        z-index: 1000;
+        place-items: center;
+        pointer-events: none;
         background: radial-gradient(ellipse at 72% 38%, #2a1943, #100d17 68%);
-        font: 750 clamp(2.1rem, 7.5vw, 7rem)/1.2 system-ui, sans-serif;
+        color: #f4efff;
+        font: 700 clamp(2.1rem, 7.5vw, 7rem)/1.2 Arial, sans-serif;
+        font-synthesis: none;
         letter-spacing: -.075em;
+        white-space: nowrap;
       }
-      .portfolio-opening-placeholder span span { color: #bfa7ea; }
+      #portfolio-opening > span > span { color: #bfa7ea; }
+      [data-portfolio-opening] #portfolio-opening { display: grid; }
+      [data-portfolio-opening="fading"] #portfolio-opening {
+        animation: portfolio-opening-fade 1.41s ease-in-out both;
+      }
+      @keyframes portfolio-opening-fade {
+        0%, 14% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-portfolio-opening] #portfolio-opening { display: none; }
+      }
       .featured-demo { box-sizing: border-box; max-width: 1444px; margin: 42px auto 58px; padding: 0 24px; color: #f4efff; }
       .featured-demo-inner { display: grid; grid-template-columns: minmax(240px, .75fr) minmax(0, 1.55fr); align-items: center; gap: clamp(24px, 4vw, 62px); padding: clamp(22px, 3vw, 50px); border: 1px solid #49395e; border-radius: 24px; background: radial-gradient(circle at 82% 14%, #2d1a45, #15101e 58%, #100d17); box-shadow: 0 24px 85px #0005; }
       .featured-demo-kicker { color: #15b8a6; font: 700 13px/1.4 system-ui, sans-serif; letter-spacing: .15em; }
@@ -23,15 +45,25 @@
       .featured-demo video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: 14px; background: #0c0a14; border: 1px solid #433551; }
       @media (max-width: 760px) { .featured-demo-inner { grid-template-columns: 1fr; } .featured-demo { padding: 0 16px; } }
     </style>
+    <script>
+      if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const page = document.documentElement;
+        page.dataset.portfolioOpening = 'loading';
+        setTimeout(() => {
+          if (page.dataset.portfolioOpening === 'loading') delete page.dataset.portfolioOpening;
+        }, 8000);
+      }
+    </script>
     <title>Rosy 孙宁｜高级 UI/UX 设计师</title>
     <link rel="stylesheet" href="./media/scheduling-decision-controls.css">
     <link rel="stylesheet" href="./media/gallery-video-motion.css">
     <link rel="stylesheet" href="./media/portfolio-tags-v2.css">
-    <script type="module" crossorigin src="./assets/index-public-eased.js"></script>
+    <script type="module" crossorigin src="./assets/index-public-stable-logo.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-public-eased.css">
   </head>
   <body>
-    <div id="root"><div class="portfolio-opening-placeholder"><span>Rosy<span>.Design</span></span></div></div>
+    <div id="portfolio-opening" aria-hidden="true"><span>Rosy<span>.Design</span></span></div>
+    <div id="root"></div>
     <script src="./media/decision-video-source.js" defer></script>
     <script src="./media/scheduling-decision-visible.js" defer></script>
     <script src="./media/gallery-video-public.js" defer></script>
