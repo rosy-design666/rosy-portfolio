@@ -1,0 +1,29 @@
+#interaction-gallery .showcase__stage{position:relative}
+#interaction-gallery .showcase__fallback button.gallery-video-fallback{position:relative}
+#interaction-gallery .gallery-video-fallback video{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:16/9;height:auto;pointer-events:none}
+#gallery-video-hover{position:fixed;z-index:9997;width:min(720px,calc(100vw - 40px));aspect-ratio:16/9;border:1px solid #b699e4;border-radius:18px;overflow:hidden;background:#1b1428;box-shadow:0 35px 90px #05030cd9,0 0 0 1px #fff2;pointer-events:none;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .18s ease,transform .18s ease}
+#gallery-video-hover.is-visible{opacity:1;transform:none}
+#gallery-video-hover::after{content:'点击卡片 · 大屏观看';position:absolute;left:18px;bottom:16px;padding:8px 12px;border-radius:99px;background:#160e2acb;color:#fff;font:600 12px/1.3 system-ui,sans-serif}
+#gallery-video-dialog{width:min(1280px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);padding:0;border:1px solid #765c9b;border-radius:20px;background:#120d1c;color:#f8f5ff;box-shadow:0 40px 100px #000b;overflow:hidden}
+#gallery-video-dialog::backdrop{background:#05030ce8;backdrop-filter:blur(8px)}
+#gallery-video-dialog .gallery-video-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid #59466f;font:600 15px/1.4 system-ui,sans-serif}
+#gallery-video-dialog .gallery-video-close{border:1px solid #80699f;border-radius:99px;padding:7px 13px;background:#2a1f3a;color:#fff;cursor:pointer}
+#gallery-video-dialog .gallery-video-large{display:block;width:100%;max-height:calc(100vh - 160px);aspect-ratio:16/9;object-fit:contain;background:#08060e}
+#gallery-video-dialog .gallery-video-controls{display:flex;align-items:center;gap:16px;padding:12px 20px 16px;font:500 13px/1.3 system-ui,sans-serif}
+#gallery-video-dialog .gallery-video-toggle,#gallery-video-dialog .gallery-video-expand{flex:none;border:1px solid #80699f;border-radius:99px;padding:8px 14px;background:#312342;color:#fff;cursor:pointer}
+#gallery-video-dialog .gallery-video-time{min-width:88px;font-variant-numeric:tabular-nums;color:#d6c9e8}
+#gallery-video-dialog .gallery-video-seek{flex:1;min-width:60px;accent-color:#a987ff;cursor:pointer}
+#gallery-video-dialog button:focus-visible,#gallery-video-dialog input:focus-visible{outline:3px solid #cbb2ff;outline-offset:3px}
+#gallery-video-dialog:fullscreen{width:100vw;max-height:100vh;border:0;border-radius:0;display:flex;flex-direction:column}
+#gallery-video-dialog:fullscreen .gallery-video-large{flex:1;min-height:0;max-height:none;aspect-ratio:auto}
+@media(max-width:700px){#gallery-video-hover{display:none}#gallery-video-dialog .gallery-video-controls{gap:8px;padding:10px}#gallery-video-dialog .gallery-video-time{min-width:72px;font-size:11px}#gallery-video-dialog .gallery-video-toggle,#gallery-video-dialog .gallery-video-expand{padding:7px 9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#gallery-video-hover{transition:none}}
+
+/* The recording's right side contains the changing phone UI. */
+#gallery-video-hover > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
